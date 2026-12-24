@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas, my love</title>
+<meta name="claude:search" content="A personal Christmas card web page with a dark blue snowy night scene, a glowing Christmas tree, falling snow and a heartfelt love letter. The reader scrolls through a thank-you message and a set of reasons she is loved. It looks like an illustrated holiday greeting card or e-card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#081634;--deep:#050d22;--mid:#13306b;--ink:#eef3ff;--soft:#b9c9ee;--red:#ff5470;--snow:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 Lora,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2{font-family:"Great Vibes","Brush Script MT",cursive;font-weight:400;line-height:1.05;margin:0;color:var(--snow)}
+h1{font-size:clamp(52px,10vw,104px)}
+h2{font-size:clamp(40px,6vw,58px);margin-bottom:18px}
+p{margin:0 0 1.1em}
+
+header{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;background:linear-gradient(#030a1c,#0b1f4d 70%,#13306b);overflow:hidden}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.hero{position:relative;z-index:3;text-align:center;padding:clamp(48px,10vh,110px) 16px 0}
+.hero p{color:var(--soft);font-style:italic;font-size:clamp(17px,2.4vw,21px);margin-top:14px}
+.scene{position:relative;z-index:1;width:100%;display:block;margin-top:-4vh}
+
+.letter{background:var(--bg)}
+.card{background:var(--deep);border-radius:22px;padding:clamp(26px,5vw,56px);box-shadow:0 30px 60px -30px #000}
+.card p:first-of-type::first-letter{font-family:"Great Vibes",cursive;font-size:3.4em;float:left;line-height:.8;padding:.08em .12em 0 0;color:var(--red)}
+.sign{font-family:"Great Vibes",cursive;font-size:clamp(34px,5vw,46px);color:var(--snow);margin-top:20px;line-height:1.2}
+.sign span{color:var(--red)}
+
+.reasons{background:var(--mid)}
+.reasons ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.reasons li{background:#0e2552;border-radius:16px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.reasons svg{flex:none;width:22px;height:22px;margin-top:4px}
+
+footer{background:var(--deep);text-align:center;color:var(--soft)}
+footer h2{margin-bottom:6px}
+button{font:inherit;font-size:16px;color:var(--snow);background:var(--red);border:0;border-radius:999px;padding:12px 26px;min-height:44px;cursor:pointer;margin-top:18px}
+button:focus-visible{outline:3px solid var(--snow);outline-offset:3px}
+.heart{position:fixed;pointer-events:none;z-index:9;color:var(--red);font-size:24px;animation:up 2.4s ease-out forwards}
+@keyframes up{to{transform:translateY(-60vh) scale(1.6);opacity:0}}
+.twinkle{animation:tw 2.2s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.twinkle,.heart{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="hero">
+    <h1>Merry Christmas, my love</h1>
+    <p>For the one who makes every season feel like home</p>
+  </div>
+
+  <svg class="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-label="A snowy night with a glowing Christmas tree under the moon">
+    <defs>
+      <radialGradient id="moon" cx=".4" cy=".4"><stop offset="0" stop-color="#fffbea"/><stop offset="1" stop-color="#dfe7ff"/></radialGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff5cc" stop-opacity=".45"/><stop offset="1" stop-color="#fff5cc" stop-opacity="0"/></radialGradient>
+      <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5a9a"/><stop offset="1" stop-color="#1c3570"/></linearGradient>
+      <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f0ff"/><stop offset="1" stop-color="#a9bde6"/></linearGradient>
+      <linearGradient id="tree" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f4a3c"/><stop offset=".55" stop-color="#14614d"/><stop offset="1" stop-color="#0a3329"/></linearGradient>
+    </defs>
+
+    <circle cx="960" cy="90" r="120" fill="url(#glow)"/>
+    <circle cx="960" cy="90" r="46" fill="url(#moon)"/>
+    <circle cx="975" cy="80" r="7" fill="#d9e1f5"/><circle cx="948" cy="104" r="5" fill="#d9e1f5"/>
+
+    <g fill="#fff">
+      <circle class="twinkle" cx="120" cy="60" r="2"/><circle class="twinkle" cx="300" cy="30" r="1.6" style="animation-delay:.6s"/>
+      <circle class="twinkle" cx="520" cy="80" r="2" style="animation-delay:1.1s"/><circle class="twinkle" cx="700" cy="40" r="1.5" style="animation-delay:.3s"/>
+      <circle class="twinkle" cx="1110" cy="150" r="2" style="animation-delay:1.5s"/><circle class="twinkle" cx="830" cy="170" r="1.4"/>
+      <circle class="twinkle" cx="60" cy="190" r="1.6" style="animation-delay:.9s"/><circle class="twinkle" cx="420" cy="150" r="1.3" style="animation-delay:1.8s"/>
+    </g>
+
+    <path d="M0 330 C200 270 380 300 560 320 S900 260 1200 300 V520 H0Z" fill="url(#hillA)"/>
+    <g fill="#16305f">
+      <path d="M120 330 l26 -70 26 70z"/><path d="M180 322 l20 -54 20 54z"/>
+      <path d="M980 300 l24 -66 24 66z"/><path d="M1040 296 l18 -50 18 50z"/><path d="M1090 304 l22 -60 22 60z"/>
+    </g>
+
+    <!-- cottage -->
+    <g transform="translate(160 330)">
+      <ellipse cx="80" cy="96" rx="110" ry="12" fill="#7f96c8" opacity=".5"/>
+      <rect x="20" y="30" width="120" height="66" fill="#4a2f2a"/>
+      <rect x="20" y="30" width="30" height="66" fill="#3a2420"/>
+      <path d="M8 34 L80 -18 L152 34 Z" fill="#f2f6ff"/>
+      <path d="M8 34 L80 -18 L80 34 Z" fill="#c9d6f2"/>
+      <rect x="112" y="-12" width="14" height="30" fill="#3a2420"/><rect x="109" y="-16" width="20" height="6" fill="#f2f6ff"/>
+      <rect x="64" y="56" width="24" height="40" rx="3" fill="#2a1815"/>
+      <rect x="98" y="48" width="26" height="22" rx="2" fill="#ffd98a"/>
+      <rect x="30" y="48" width="18" height="22" rx="2" fill="#ffcc66" opacity=".85"/>
+      <path d="M111 48 v22 M98 59 h26" stroke="#4a2f2a" stroke-width="2"/>
+    </g>
+
+    <path d="M0 420 C240 380 420 400 640 410 S1000 370 1200 400 V520 H0Z" fill="url(#hillB)"/>
+
+    <!-- tree -->
+    <g transform="translate(720 150)">
+      <ellipse cx="0" cy="262" rx="130" ry="16" fill="#7f96c8" opacity=".55"/>
+      <rect x="-14" y="226" width="28" height="36" fill="#5a3a2a"/>
+      <path d="M0 0 L-70 90 H70Z" fill="url(#tree)"/>
+      <path d="M0 50 L-100 160 H100Z" fill="url(#tree)"/>
+      <path d="M0 110 L-130 236 H130Z" fill="url(#tree)"/>
+      <path d="M-70 90 Q0 104 70 90 M-100 160 Q0 178 100 160 M-130 236 Q0 254 130 236" stroke="#f2f6ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M-50 70 Q10 86 52 62 M-80 140 Q0 160 84 128 M-110 214 Q0 236 112 200" stroke="#ffd98a" stroke-width="1.5" fill="none"/>
+      <g>
+        <circle class="twinkle" cx="-30" cy="76" r="6" fill="#ff5470"/><circle class="twinkle" cx="30" cy="72" r="6" fill="#8fd3ff" style="animation-delay:.5s"/>
+        <circle class="twinkle" cx="-60" cy="148" r="7" fill="#ffd98a" style="animation-delay:1s"/><circle class="twinkle" cx="10" cy="155" r="7" fill="#ff5470" style="animation-delay:.2s"/>
+        <circle class="twinkle" cx="62" cy="140" r="7" fill="#fff" style="animation-delay:1.4s"/><circle class="twinkle" cx="-90" cy="222" r="8" fill="#8fd3ff" style="animation-delay:.7s"/>
+        <circle class="twinkle" cx="-20" cy="226" r="8" fill="#ffd98a" style="animation-delay:1.7s"/><circle class="twinkle" cx="50" cy="218" r="8" fill="#ff5470" style="animation-delay:.9s"/>
+        <circle class="twinkle" cx="100" cy="210" r="7" fill="#fff" style="animation-delay:.4s"/>
+      </g>
+      <path d="M0 -26 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2z" fill="#ffe28a"/>
+      <circle cx="0" cy="-8" r="34" fill="url(#glow)"/>
+      <!-- gifts -->
+      <rect x="-96" y="232" width="48" height="36" rx="3" fill="#ff5470"/><rect x="-76" y="232" width="8" height="36" fill="#fff"/>
+      <rect x="44" y="238" width="54" height="30" rx="3" fill="#2f63c9"/><rect x="67" y="238" width="8" height="30" fill="#ffd98a"/>
+      <path d="M-72 232 q-12 -14 -2 -14 q6 0 2 14 q4 -14 10 -14 q10 0 -10 14" fill="#fff"/>
+    </g>
+
+    <!-- heart in snow -->
+    <path d="M440 470 c-10 -16 -36 -10 -30 8 c4 12 30 26 30 26 s26 -14 30 -26 c6 -18 -20 -24 -30 -8z" fill="#ff5470" opacity=".9"/>
+  </svg>
+</header>
+
+<section class="letter band">
+  <div class="wrap card">
+    <h2>To the love of my life</h2>
+    <p>On this Christmas, with the lights glowing and the world wrapped in quiet snow, I keep coming back to one thought: the greatest gift I have ever been given is you.</p>
+    <p>Thank you for being in my life. Thank you for your laugh that turns ordinary days into favourite memories, for your patience when I am hard to understand, and for the way you believe in me even when I forget to believe in myself. You make everything warmer, softer and brighter, just by being here.</p>
+    <p>Every day with you feels like the best kind of holiday. Whatever this new year brings, I want to meet it holding your hand. I am so grateful for you, so proud of you, and so completely in love with you.</p>
+    <p>Merry Christmas, my darling. Thank you for choosing me, and for letting me love you.</p>
+    <p class="sign">Forever yours <span>&hearts;</span></p>
+  </div>
+</section>
+
+<section class="reasons band">
+  <div class="wrap" style="max-width:1100px">
+    <h2>A few things I'm thankful for</h2>
+    <ul id="list"></ul>
+  </div>
+</section>
+
+<footer class="band">
+  <h2>I love you</h2>
+  <p>This Christmas, and every one after it.</p>
+  <button id="love" type="button">Send me a hug</button>
+</footer>
+
+<script>
+{
+  const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff5470" d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg>';
+  const reasons = [
+    'Your smile, which still makes my heart skip',
+    'The way you make me feel safe and at home',
+    'Your kindness, to me and to everyone around you',
+    'Every late-night talk and every silly laugh',
+    'How you love me on my good days and my hard ones',
+    'The future I get to dream about with you'
+  ];
+  document.getElementById('list').innerHTML = reasons.map(r => `<li>${heart}<span>${r}</span></li>`).join('');
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.getElementById('love').addEventListener('click', e => {
+    const b = e.currentTarget.getBoundingClientRect();
+    for (let i = 0; i < 14; i++) {
+      const h = document.createElement('span');
+      h.className = 'heart';
+      h.textContent = '♥';
+      h.style.left = (b.left + b.width / 2 + (Math.random() - .5) * 220) + 'px';
+      h.style.top = (b.top + (Math.random() - .5) * 30) + 'px';
+      h.style.animationDelay = (Math.random() * .6) + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 3200);
+    }
+    e.currentTarget.textContent = 'Hug sent ♥';
+  });
+
+  const cv = document.getElementById('snow');
+  const cx = cv.getContext('2d');
+  let flakes = [], w = 0, h = 0;
+  const size = () => {
+    const d = devicePixelRatio || 1;
+    w = cv.clientWidth; h = cv.clientHeight;
+    cv.width = w * d; cv.height = h * d;
+    cx.setTransform(d, 0, 0, d, 0, 0);
+    const n = Math.round(w * h / 9000);
+    flakes = Array.from({length: n}, () => ({x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.4 + .6, s: Math.random() * .7 + .3, o: Math.random() * 6}));
+    if (still) draw(0);
+  };
+  const draw = t => {
+    cx.clearRect(0, 0, w, h);
+    cx.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of flakes) {
+      if (!still) {
+        f.y += f.s; f.x += Math.sin(t / 1400 + f.o) * .35;
+        if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+      }
+      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
+    }
+  };
+  const ro = new ResizeObserver(size);
+  ro.observe(cv);
+  if (!still) { const loop = t => { draw(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+}
+</script>
+</body>
+</html>
