@@ -130,24 +130,25 @@ button:focus-visible{outline:3px solid var(--snow);outline-offset:3px}
 
 <section class="letter band">
   <div class="wrap card">
-    <h2>To the love of my life</h2>
-    <p>On this Christmas, with the lights glowing and the world wrapped in quiet snow, I keep coming back to one thought: the greatest gift I have ever been given is you.</p>
-    <p>Thank you for being in my life. Thank you for your laugh that turns ordinary days into favourite memories, for your patience when I am hard to understand, and for the way you believe in me even when I forget to believe in myself. You make everything warmer, softer and brighter, just by being here.</p>
-    <p>Every day with you feels like the best kind of holiday. Whatever this new year brings, I want to meet it holding your hand. I am so grateful for you, so proud of you, and so completely in love with you.</p>
-    <p>Merry Christmas, my darling. Thank you for choosing me, and for letting me love you.</p>
-    <p class="sign">Forever yours <span>&hearts;</span></p>
+    <h2>Hey you</h2>
+    <p>I wanted to give you something different this year, so I made you this. It's a little page on the internet that's just for you.</p>
+    <p>I don't always say it out loud, but I'm really, really thankful for you. You make my days easier, even the ones when I'm moody or tired or not making much sense. You still laugh at my jokes, even the bad ones. You still check on me. You still choose me. I don't take any of that for granted.</p>
+    <p>Being with you just feels right. It's calm and it's fun, and it feels like home. Whenever something good happens, you're the first person I want to tell. When something goes wrong, you're the one I want to hear from.</p>
+    <p>So thank you for being in my life, for your patience, your kindness and that smile of yours. I hope this Christmas makes you as happy as you make me every single day.</p>
+    <p>Merry Christmas, Ngozi. I love you so much.</p>
+    <p class="sign">Yours always <span>&hearts;</span></p>
   </div>
 </section>
 
 <section class="reasons band">
   <div class="wrap" style="max-width:1100px">
-    <h2>A few things I'm thankful for</h2>
+    <h2>Little things I love about you</h2>
     <ul id="list"></ul>
   </div>
 </section>
 
 <footer class="band">
-  <h2>I love you</h2>
+  <h2>I love you, Ngozi</h2>
   <p>This Christmas, and every one after it.</p>
   <button id="love" type="button">Send me a hug</button>
 </footer>
@@ -156,12 +157,12 @@ button:focus-visible{outline:3px solid var(--snow);outline-offset:3px}
 {
   const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff5470" d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg>';
   const reasons = [
-    'Your smile, which still makes my heart skip',
-    'The way you make me feel safe and at home',
-    'Your kindness, to me and to everyone around you',
-    'Every late-night talk and every silly laugh',
-    'How you love me on my good days and my hard ones',
-    'The future I get to dream about with you'
+    'How you smile at me when you think I\'m not looking',
+    'Our long talks that start at 10pm and somehow end at 2am',
+    'That you\'re kind to everyone, even when nobody\'s watching',
+    'How you can tell something is wrong before I say a word',
+    'Your laugh. Honestly, it\'s my favourite sound',
+    'That every plan I make for the future has you in it'
   ];
   document.getElementById('list').innerHTML = reasons.map(r => `<li>${heart}<span>${r}</span></li>`).join('');
 
